@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercado laboral Argentina y Uruguay, 2017-2025</title>
+<meta name="claude:search" content="Tablero interactivo que compara el mercado laboral de Argentina y Uruguay entre 2017 y 2025. Permite elegir indicador y población para ver series de actividad, empleo, desocupación, trabajo asalariado no registrado, cuentapropismo y PBI con cambios de gobierno, brechas de género con línea de tendencia y una tabla por sexo. Diseño sobrio en blanco con gráficos de líneas y barras azules y naranjas.">
+<style>
+  :root { color-scheme: light;
+    --ar: #2a78d6; --uy: #eb6834; --ink: #1d1d1f; --ink2: #55555c; --ink3: #8a8a92;
+    --line: #e3e3e6; --bg: #ffffff; --soft: #f4f4f5; --gris: #ebebed;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 24px 48px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--ink2); margin: 0 0 22px; }
+  nav { display: flex; gap: 0; border-bottom: 1px solid var(--line); margin-bottom: 22px; flex-wrap: wrap; }
+  nav button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 16px 9px;
+    font: inherit; font-weight: 600; color: var(--ink2); cursor: pointer; }
+  nav button.on { color: var(--ink); border-bottom-color: var(--ink); }
+  section { display: none; } section.on { display: block; }
+  .ctrl { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: flex-end; margin-bottom: 14px; }
+  .grp label.t { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--ink3); margin-bottom: 5px; }
+  .seg { display: flex; flex-wrap: wrap; border: 1px solid var(--line); }
+  .seg button { background: #fff; border: 0; border-right: 1px solid var(--line); padding: 7px 12px;
+    font: inherit; font-size: 14px; color: var(--ink2); cursor: pointer; }
+  .seg button:last-child { border-right: 0; }
+  .seg button.on { background: var(--ink); color: #fff; }
+  .seg button:disabled { color: #c4c4c8; cursor: default; }
+  .chk { display: inline-flex; margin-right: 18px; align-items: center; gap: 7px; font-size: 14px; color: var(--ink2); cursor: pointer; padding-bottom: 6px; }
+  .legend { display: flex; gap: 20px; font-size: 14px; color: var(--ink2); margin: 4px 0 2px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; }
+  .chart { position: relative; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--line);
+    padding: 8px 10px; font-size: 13px; line-height: 1.5; box-shadow: 0 2px 8px rgba(0,0,0,.08);
+    display: none; white-space: nowrap; }
+  .tip b { font-size: 13px; }
+  .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .lect { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0;
+    border-top: 1px solid var(--line); margin-top: 14px; }
+  .lect div { padding: 12px 16px 12px 0; }
+  .lect .k { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink3); }
+  .lect .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  .lect .d { font-size: 13px; color: var(--ink2); }
+  .ptit { font-size: 13px; font-weight: 650; color: var(--ink2); margin: 6px 0 0; }
+  .nota { font-size: 13px; color: var(--ink3); margin-top: 10px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 14px; }
+  th, td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; color: var(--ink3); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  td.l, th.l { text-align: left; }
+  td.ind { font-weight: 650; color: var(--ink); }
+  tr.br td { font-weight: 650; }
+  tr.blk td { border-top: 2px solid var(--ink); }
+  .pos { color: #b0472a; } .neg { color: #2a5fa8; }
+  .met h3 { font-size: 16px; margin: 22px 0 6px; } .met p, .met li { color: var(--ink2); max-width: 760px; }
+  .met code { background: var(--soft); padding: 1px 4px; font-size: 13px; }
+  footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink3); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Mercado laboral: Argentina y Uruguay, 2017-2025</h1>
+  <p class="sub">Actividad, empleo, desocupación, trabajo asalariado no registrado y cuentapropismo, con PBI, cambios de gobierno y brechas de género. Población de 14 años o más.</p>
+
+  <nav>
+    <button data-tab="evol" class="on">Evolución</button>
+    <button data-tab="brecha">Brechas de género</button>
+    <button data-tab="tabla">Tabla por sexo</button>
+    <button data-tab="met">Metodología</button>
+  </nav>
+
+  <!-- ===================== EVOLUCIÓN ===================== -->
+  <section id="evol" class="on">
+    <div class="ctrl">
+      <div class="grp"><label class="t">Indicador</label><div class="seg" id="e-ind"></div></div>
+      <div class="grp"><label class="t">Población</label><div class="seg" id="e-sexo"></div></div>
+      <div class="grp"><label class="t">Mostrar</label>
+        <label class="chk"><input type="checkbox" id="e-gob" checked> Cambios de gobierno</label>
+        <label class="chk"><input type="checkbox" id="e-pbi" checked> Crecimiento del PBI</label></div>
+    </div>
+    <div class="legend" id="e-leg"></div>
+    <div class="chart" id="e-chart"><svg id="e-svg"></svg><div class="tip"></div></div>
+    <div id="e-pbibox">
+      <p class="ptit">Crecimiento real del PBI (variación % anual)</p>
+      <div class="chart" id="p-chart"><svg id="p-svg"></svg><div class="tip"></div></div>
+    </div>
+    <div class="lect" id="e-lect"></div>
+    <p class="nota" id="e-nota"></p>
+  </section>
+
+  <!-- ===================== BRECHAS ===================== -->
+  <section id="brecha">
+    <div class="ctrl">
+      <div class="grp"><label class="t">Indicador</label><div class="seg" id="b-ind"></div></div>
+      <div class="grp"><label class="t">Medida</label><div class="seg" id="b-med"></div></div>
+    </div>
+    <div class="legend" id="b-leg"></div>
+    <div class="chart" id="b-chart"><svg id="b-svg"></svg><div class="tip"></div></div>
+    <table id="b-tab" style="margin-top:16px"></table>
+    <p class="nota" id="b-nota"></p>
+  </section>
+
+  <!-- ===================== TABLA ===================== -->
+  <section id="tabla">
+    <div class="ctrl">
+      <div class="grp"><label class="t">País</label><div class="seg" id="t-pais"></div></div>
+    </div>
+    <div style="overflow-x:auto"><table id="t-tab"></table></div>
+    <p class="nota">Valores en %. Brecha = mujeres − varones, en puntos porcentuales; negativa: las mujeres están por debajo.</p>
+  </section>
+
+  <!-- ===================== METODOLOGÍA ===================== -->
+  <section id="met" class="met">
+    <h3>Fuentes</h3>
+    <p>Argentina: Encuesta Permanente de Hogares (EPH-INDEC), 31 aglomerados urbanos, bases individuales trimestrales. Uruguay: Encuesta Continua de Hogares (ECH-INE), total país. PBI: FMI, World Economic Outlook (octubre 2026).</p>
+    <h3>Anualización</h3>
+    <ul>
+      <li>Argentina: promedio simple de las tasas de los 4 trimestres de cada año.</li>
+      <li>Uruguay: 2017-2019 base anual (ponderador <code>pesoano</code>); 2020 base anual (<code>pesomen</code>/12); 2021-2025 promedio de las 12 bases mensuales (primer semestre de 2021 telefónico; desde julio de 2021, bases de seguimiento). Las cifras reproducen las del INE.</li>
+    </ul>
+    <h3>Indicadores</h3>
+    <ul>
+      <li>Actividad = activos / población de 14 años o más. Empleo = ocupados / población de 14 años o más. Desocupación = desocupados / activos.</li>
+      <li>Trabajo asalariado no registrado = asalariados sin aporte jubilatorio / asalariados (<code>PP07H</code> en la EPH; <code>f82</code> en la ECH). Mide el no registro del empleo asalariado, no la informalidad en sentido amplio de la OIT.</li>
+      <li>Cuentapropismo = cuentapropistas / ocupados (<code>CAT_OCUP</code> 2 en la EPH; <code>f73</code> 5 y 6 hasta junio de 2021 y 9 desde julio de 2021 en la ECH).</li>
+    </ul>
+    <h3>Brechas de género</h3>
+    <ul>
+      <li>Absoluta = mujeres − varones, en puntos porcentuales.</li>
+      <li>Relativa = 100 × (mujeres − varones) / varones. Permite comparar indicadores de distinto nivel, pero en tasas bajas (desocupación, no registro) amplifica diferencias chicas.</li>
+      <li>Tendencia: recta de mínimos cuadrados sobre los 9 valores anuales. "Tendencia clara" si la pendiente es significativa al 5 % (|t| &gt; 2,36, 7 grados de libertad). Es una tendencia descriptiva: no incorpora el error muestral de las encuestas.</li>
+    </ul>
+    <h3>Cautelas</h3>
+    <ul>
+      <li>Coberturas distintas: Argentina urbana (31 aglomerados), Uruguay total país.</li>
+      <li>2020-2021: pandemia y encuestas telefónicas en ambos países; comparar con cautela.</li>
+      <li>Cambios de gobierno: las asunciones de diciembre (Argentina) se asignan al año siguiente; las de marzo (Uruguay), a ese mismo año.</li>
+    </ul>
+  </section>
+
+  <footer>Fuente: EPH-INDEC y ECH-INE (microdatos), FMI (PBI). Elaboración propia. Trabajo grupal, CEIA-FLACSO 2026. El código de cálculo está en analisis_eph_ech_2017_2025.R.</footer>
+</div>
+
+<script>
+const D = {"ind":[{"pais":"Argentina","anio":2017,"sexo":"Mujeres","act":47.2,"emp":42.74,"des":9.46,"nr":36.08,"cp":18.05,"n":24610},{"pais":"Argentina","anio":2017,"sexo":"Total","act":57.85,"emp":53.02,"des":8.36,"nr":33.93,"cp":20.91,"n":46528},{"pais":"Argentina","anio":2017,"sexo":"Varones","act":69.82,"emp":64.57,"des":7.52,"nr":32.18,"cp":23.04,"n":21918},{"pais":"Argentina","anio":2018,"sexo":"Mujeres","act":48.77,"emp":43.64,"des":10.51,"nr":37.18,"cp":19.21,"n":24056},{"pais":"Argentina","anio":2018,"sexo":"Total","act":58.6,"emp":53.2,"des":9.22,"nr":34.44,"cp":21.08,"n":45495},{"pais":"Argentina","anio":2018,"sexo":"Varones","act":69.71,"emp":63.99,"des":8.2,"nr":32.18,"cp":22.52,"n":21439},{"pais":"Argentina","anio":2019,"sexo":"Mujeres","act":49.47,"emp":44.18,"des":10.69,"nr":37.07,"cp":20.21,"n":24431},{"pais":"Argentina","anio":2019,"sexo":"Total","act":59.24,"emp":53.41,"des":9.84,"nr":35.08,"cp":22.15,"n":46442},{"pais":"Argentina","anio":2019,"sexo":"Varones","act":70.1,"emp":63.67,"des":9.17,"nr":33.43,"cp":23.65,"n":22010},{"pais":"Argentina","anio":2020,"sexo":"Mujeres","act":46.02,"emp":40.33,"des":12.43,"nr":31.24,"cp":21.61,"n":18402},{"pais":"Argentina","anio":2020,"sexo":"Total","act":55.02,"emp":48.71,"des":11.54,"nr":30.24,"cp":23.36,"n":34858},{"pais":"Argentina","anio":2020,"sexo":"Varones","act":65.1,"emp":58.11,"des":10.83,"nr":29.41,"cp":24.72,"n":16456},{"pais":"Argentina","anio":2021,"sexo":"Mujeres","act":49.73,"emp":44.84,"des":9.85,"nr":34.65,"cp":21.88,"n":20561},{"pais":"Argentina","anio":2021,"sexo":"Total","act":59.34,"emp":54.16,"des":8.74,"nr":32.58,"cp":23.5,"n":38950},{"pais":"Argentina","anio":2021,"sexo":"Varones","act":69.78,"emp":64.28,"des":7.89,"nr":30.89,"cp":24.72,"n":18388},{"pais":"Argentina","anio":2022,"sexo":"Mujeres","act":51.14,"emp":47.22,"des":7.67,"nr":38.67,"cp":20.94,"n":21223},{"pais":"Argentina","anio":2022,"sexo":"Total","act":60.27,"emp":56.17,"des":6.81,"nr":36.65,"cp":22.82,"n":40104},{"pais":"Argentina","anio":2022,"sexo":"Varones","act":70.18,"emp":65.88,"des":6.12,"nr":34.96,"cp":24.28,"n":18881},{"pais":"Argentina","anio":2023,"sexo":"Mujeres","act":52.25,"emp":48.7,"des":6.78,"nr":37.87,"cp":20.19,"n":20654},{"pais":"Argentina","anio":2023,"sexo":"Total","act":61.16,"emp":57.41,"des":6.14,"nr":36.23,"cp":22.11,"n":39088},{"pais":"Argentina","anio":2023,"sexo":"Varones","act":70.86,"emp":66.87,"des":5.63,"nr":34.84,"cp":23.63,"n":18433},{"pais":"Argentina","anio":2024,"sexo":"Mujeres","act":52.64,"emp":48.49,"des":7.89,"nr":38.28,"cp":21.69,"n":20250},{"pais":"Argentina","anio":2024,"sexo":"Total","act":61.19,"emp":56.82,"des":7.15,"nr":36.19,"cp":23,"n":38386},{"pais":"Argentina","anio":2024,"sexo":"Varones","act":70.48,"emp":65.87,"des":6.55,"nr":34.42,"cp":24.04,"n":18136},{"pais":"Argentina","anio":2025,"sexo":"Mujeres","act":52.28,"emp":47.99,"des":8.21,"nr":38.39,"cp":23.1,"n":19675},{"pais":"Argentina","anio":2025,"sexo":"Total","act":60.89,"emp":56.4,"des":7.38,"nr":36.73,"cp":24.13,"n":37277},{"pais":"Argentina","anio":2025,"sexo":"Varones","act":70.19,"emp":65.48,"des":6.71,"nr":35.34,"cp":24.95,"n":17602},{"pais":"Uruguay","anio":2017,"sexo":"Mujeres","act":55.01,"emp":49.8,"des":9.46,"nr":11.98,"cp":20.61,"n":52270},{"pais":"Uruguay","anio":2017,"sexo":"Total","act":62.91,"emp":57.95,"des":7.89,"nr":11.71,"cp":23.21,"n":97134},{"pais":"Uruguay","anio":2017,"sexo":"Varones","act":71.55,"emp":66.86,"des":6.56,"nr":11.46,"cp":25.33,"n":44864},{"pais":"Uruguay","anio":2018,"sexo":"Mujeres","act":54.91,"emp":49.38,"des":10.07,"nr":11.4,"cp":20.66,"n":48306},{"pais":"Uruguay","anio":2018,"sexo":"Total","act":62.44,"emp":57.24,"des":8.33,"nr":11.33,"cp":23.65,"n":89755},{"pais":"Uruguay","anio":2018,"sexo":"Varones","act":70.67,"emp":65.82,"des":6.86,"nr":11.27,"cp":26.11,"n":41449},{"pais":"Uruguay","anio":2019,"sexo":"Mujeres","act":54.94,"emp":49.07,"des":10.68,"nr":11.42,"cp":21.25,"n":48382},{"pais":"Uruguay","anio":2019,"sexo":"Total","act":62.19,"emp":56.67,"des":8.87,"nr":11.34,"cp":23.7,"n":89807},{"pais":"Uruguay","anio":2019,"sexo":"Varones","act":70.09,"emp":64.96,"des":7.33,"nr":11.26,"cp":25.72,"n":41425},{"pais":"Uruguay","anio":2020,"sexo":"Mujeres","act":53.75,"emp":47.11,"des":12.36,"nr":7.74,"cp":20.97,"n":67067},{"pais":"Uruguay","anio":2020,"sexo":"Total","act":60.54,"emp":54.27,"des":10.35,"nr":8.09,"cp":23.94,"n":122693},{"pais":"Uruguay","anio":2020,"sexo":"Varones","act":67.93,"emp":62.08,"des":8.62,"nr":8.41,"cp":26.4,"n":55626},{"pais":"Uruguay","anio":2021,"sexo":"Mujeres","act":55.04,"emp":49.01,"des":10.96,"nr":8.39,"cp":21.71,"n":5936},{"pais":"Uruguay","anio":2021,"sexo":"Total","act":61.78,"emp":56.03,"des":9.32,"nr":8.72,"cp":23.96,"n":10910},{"pais":"Uruguay","anio":2021,"sexo":"Varones","act":69.13,"emp":63.67,"des":7.9,"nr":9.01,"cp":25.84,"n":4974},{"pais":"Uruguay","anio":2022,"sexo":"Mujeres","act":54.58,"emp":49.67,"des":8.99,"nr":8.47,"cp":21.74,"n":10922},{"pais":"Uruguay","anio":2022,"sexo":"Total","act":61.95,"emp":57.08,"des":7.85,"nr":8.62,"cp":23.77,"n":19962},{"pais":"Uruguay","anio":2022,"sexo":"Varones","act":69.96,"emp":65.14,"des":6.89,"nr":8.76,"cp":25.46,"n":9039},{"pais":"Uruguay","anio":2023,"sexo":"Mujeres","act":55.42,"emp":50.2,"des":9.41,"nr":9.04,"cp":21.93,"n":10780},{"pais":"Uruguay","anio":2023,"sexo":"Total","act":63.37,"emp":58.09,"des":8.33,"nr":9.14,"cp":23.38,"n":19970},{"pais":"Uruguay","anio":2023,"sexo":"Varones","act":72.01,"emp":66.67,"des":7.42,"nr":9.22,"cp":24.56,"n":9190},{"pais":"Uruguay","anio":2024,"sexo":"Mujeres","act":56.2,"emp":50.93,"des":9.37,"nr":9.24,"cp":22.35,"n":10898},{"pais":"Uruguay","anio":2024,"sexo":"Total","act":64.28,"emp":59.02,"des":8.18,"nr":9.45,"cp":24.06,"n":20105},{"pais":"Uruguay","anio":2024,"sexo":"Varones","act":73.05,"emp":67.8,"des":7.19,"nr":9.64,"cp":25.44,"n":9208},{"pais":"Uruguay","anio":2025,"sexo":"Mujeres","act":57.12,"emp":52,"des":8.97,"nr":9.14,"cp":23.85,"n":10694},{"pais":"Uruguay","anio":2025,"sexo":"Total","act":64.47,"emp":59.66,"des":7.45,"nr":9.18,"cp":25.03,"n":19815},{"pais":"Uruguay","anio":2025,"sexo":"Varones","act":72.43,"emp":67.97,"des":6.15,"nr":9.21,"cp":26,"n":9122}],"br":[{"pais":"Argentina","anio":2017,"indicador":"Actividad","M":47.2,"V":69.82,"abs":-22.62,"rel":-32.39},{"pais":"Argentina","anio":2017,"indicador":"Empleo","M":42.74,"V":64.57,"abs":-21.83,"rel":-33.81},{"pais":"Argentina","anio":2017,"indicador":"Desocupación","M":9.46,"V":7.52,"abs":1.94,"rel":25.78},{"pais":"Argentina","anio":2017,"indicador":"Trabajo asalariado no registrado","M":36.08,"V":32.18,"abs":3.91,"rel":12.14},{"pais":"Argentina","anio":2017,"indicador":"Cuentapropismo","M":18.05,"V":23.04,"abs":-4.99,"rel":-21.67},{"pais":"Argentina","anio":2018,"indicador":"Actividad","M":48.77,"V":69.71,"abs":-20.94,"rel":-30.04},{"pais":"Argentina","anio":2018,"indicador":"Empleo","M":43.64,"V":63.99,"abs":-20.35,"rel":-31.8},{"pais":"Argentina","anio":2018,"indicador":"Desocupación","M":10.51,"V":8.2,"abs":2.31,"rel":28.22},{"pais":"Argentina","anio":2018,"indicador":"Trabajo asalariado no registrado","M":37.18,"V":32.18,"abs":5,"rel":15.55},{"pais":"Argentina","anio":2018,"indicador":"Cuentapropismo","M":19.21,"V":22.52,"abs":-3.31,"rel":-14.71},{"pais":"Argentina","anio":2019,"indicador":"Actividad","M":49.47,"V":70.1,"abs":-20.64,"rel":-29.44},{"pais":"Argentina","anio":2019,"indicador":"Empleo","M":44.18,"V":63.67,"abs":-19.49,"rel":-30.62},{"pais":"Argentina","anio":2019,"indicador":"Desocupación","M":10.69,"V":9.17,"abs":1.52,"rel":16.59},{"pais":"Argentina","anio":2019,"indicador":"Trabajo asalariado no registrado","M":37.07,"V":33.43,"abs":3.64,"rel":10.89},{"pais":"Argentina","anio":2019,"indicador":"Cuentapropismo","M":20.21,"V":23.65,"abs":-3.43,"rel":-14.52},{"pais":"Argentina","anio":2020,"indicador":"Actividad","M":46.02,"V":65.1,"abs":-19.08,"rel":-29.31},{"pais":"Argentina","anio":2020,"indicador":"Empleo","M":40.33,"V":58.11,"abs":-17.78,"rel":-30.6},{"pais":"Argentina","anio":2020,"indicador":"Desocupación","M":12.43,"V":10.83,"abs":1.6,"rel":14.8},{"pais":"Argentina","anio":2020,"indicador":"Trabajo asalariado no registrado","M":31.24,"V":29.41,"abs":1.83,"rel":6.24},{"pais":"Argentina","anio":2020,"indicador":"Cuentapropismo","M":21.61,"V":24.72,"abs":-3.11,"rel":-12.56},{"pais":"Argentina","anio":2021,"indicador":"Actividad","M":49.73,"V":69.78,"abs":-20.05,"rel":-28.73},{"pais":"Argentina","anio":2021,"indicador":"Empleo","M":44.84,"V":64.28,"abs":-19.44,"rel":-30.24},{"pais":"Argentina","anio":2021,"indicador":"Desocupación","M":9.85,"V":7.89,"abs":1.96,"rel":24.88},{"pais":"Argentina","anio":2021,"indicador":"Trabajo asalariado no registrado","M":34.65,"V":30.89,"abs":3.77,"rel":12.19},{"pais":"Argentina","anio":2021,"indicador":"Cuentapropismo","M":21.88,"V":24.72,"abs":-2.84,"rel":-11.48},{"pais":"Argentina","anio":2022,"indicador":"Actividad","M":51.14,"V":70.18,"abs":-19.03,"rel":-27.12},{"pais":"Argentina","anio":2022,"indicador":"Empleo","M":47.22,"V":65.88,"abs":-18.65,"rel":-28.32},{"pais":"Argentina","anio":2022,"indicador":"Desocupación","M":7.67,"V":6.12,"abs":1.54,"rel":25.16},{"pais":"Argentina","anio":2022,"indicador":"Trabajo asalariado no registrado","M":38.67,"V":34.96,"abs":3.71,"rel":10.61},{"pais":"Argentina","anio":2022,"indicador":"Cuentapropismo","M":20.94,"V":24.28,"abs":-3.34,"rel":-13.75},{"pais":"Argentina","anio":2023,"indicador":"Actividad","M":52.25,"V":70.86,"abs":-18.61,"rel":-26.27},{"pais":"Argentina","anio":2023,"indicador":"Empleo","M":48.7,"V":66.87,"abs":-18.17,"rel":-27.17},{"pais":"Argentina","anio":2023,"indicador":"Desocupación","M":6.78,"V":5.63,"abs":1.15,"rel":20.49},{"pais":"Argentina","anio":2023,"indicador":"Trabajo asalariado no registrado","M":37.87,"V":34.84,"abs":3.03,"rel":8.7},{"pais":"Argentina","anio":2023,"indicador":"Cuentapropismo","M":20.19,"V":23.63,"abs":-3.44,"rel":-14.56},{"pais":"Argentina","anio":2024,"indicador":"Actividad","M":52.64,"V":70.48,"abs":-17.85,"rel":-25.32},{"pais":"Argentina","anio":2024,"indicador":"Empleo","M":48.49,"V":65.87,"abs":-17.38,"rel":-26.39},{"pais":"Argentina","anio":2024,"indicador":"Desocupación","M":7.89,"V":6.55,"abs":1.34,"rel":20.38},{"pais":"Argentina","anio":2024,"indicador":"Trabajo asalariado no registrado","M":38.28,"V":34.42,"abs":3.86,"rel":11.2},{"pais":"Argentina","anio":2024,"indicador":"Cuentapropismo","M":21.69,"V":24.04,"abs":-2.34,"rel":-9.75},{"pais":"Argentina","anio":2025,"indicador":"Actividad","M":52.28,"V":70.19,"abs":-17.91,"rel":-25.51},{"pais":"Argentina","anio":2025,"indicador":"Empleo","M":47.99,"V":65.48,"abs":-17.49,"rel":-26.71},{"pais":"Argentina","anio":2025,"indicador":"Desocupación","M":8.21,"V":6.71,"abs":1.5,"rel":22.32},{"pais":"Argentina","anio":2025,"indicador":"Trabajo asalariado no registrado","M":38.39,"V":35.34,"abs":3.05,"rel":8.63},{"pais":"Argentina","anio":2025,"indicador":"Cuentapropismo","M":23.1,"V":24.95,"abs":-1.86,"rel":-7.43},{"pais":"Uruguay","anio":2017,"indicador":"Actividad","M":55.01,"V":71.55,"abs":-16.55,"rel":-23.12},{"pais":"Uruguay","anio":2017,"indicador":"Empleo","M":49.8,"V":66.86,"abs":-17.06,"rel":-25.52},{"pais":"Uruguay","anio":2017,"indicador":"Desocupación","M":9.46,"V":6.56,"abs":2.91,"rel":44.35},{"pais":"Uruguay","anio":2017,"indicador":"Trabajo asalariado no registrado","M":11.98,"V":11.46,"abs":0.52,"rel":4.53},{"pais":"Uruguay","anio":2017,"indicador":"Cuentapropismo","M":20.61,"V":25.33,"abs":-4.71,"rel":-18.61},{"pais":"Uruguay","anio":2018,"indicador":"Actividad","M":54.91,"V":70.67,"abs":-15.76,"rel":-22.3},{"pais":"Uruguay","anio":2018,"indicador":"Empleo","M":49.38,"V":65.82,"abs":-16.44,"rel":-24.98},{"pais":"Uruguay","anio":2018,"indicador":"Desocupación","M":10.07,"V":6.86,"abs":3.21,"rel":46.79},{"pais":"Uruguay","anio":2018,"indicador":"Trabajo asalariado no registrado","M":11.4,"V":11.27,"abs":0.13,"rel":1.17},{"pais":"Uruguay","anio":2018,"indicador":"Cuentapropismo","M":20.66,"V":26.11,"abs":-5.45,"rel":-20.88},{"pais":"Uruguay","anio":2019,"indicador":"Actividad","M":54.94,"V":70.09,"abs":-15.15,"rel":-21.62},{"pais":"Uruguay","anio":2019,"indicador":"Empleo","M":49.07,"V":64.96,"abs":-15.89,"rel":-24.46},{"pais":"Uruguay","anio":2019,"indicador":"Desocupación","M":10.68,"V":7.33,"abs":3.36,"rel":45.79},{"pais":"Uruguay","anio":2019,"indicador":"Trabajo asalariado no registrado","M":11.42,"V":11.26,"abs":0.16,"rel":1.43},{"pais":"Uruguay","anio":2019,"indicador":"Cuentapropismo","M":21.25,"V":25.72,"abs":-4.47,"rel":-17.39},{"pais":"Uruguay","anio":2020,"indicador":"Actividad","M":53.75,"V":67.93,"abs":-14.18,"rel":-20.87},{"pais":"Uruguay","anio":2020,"indicador":"Empleo","M":47.11,"V":62.08,"abs":-14.97,"rel":-24.11},{"pais":"Uruguay","anio":2020,"indicador":"Desocupación","M":12.36,"V":8.62,"abs":3.74,"rel":43.42},{"pais":"Uruguay","anio":2020,"indicador":"Trabajo asalariado no registrado","M":7.74,"V":8.41,"abs":-0.67,"rel":-7.93},{"pais":"Uruguay","anio":2020,"indicador":"Cuentapropismo","M":20.97,"V":26.4,"abs":-5.44,"rel":-20.59},{"pais":"Uruguay","anio":2021,"indicador":"Actividad","M":55.04,"V":69.13,"abs":-14.09,"rel":-20.38},{"pais":"Uruguay","anio":2021,"indicador":"Empleo","M":49.01,"V":63.67,"abs":-14.66,"rel":-23.03},{"pais":"Uruguay","anio":2021,"indicador":"Desocupación","M":10.96,"V":7.9,"abs":3.06,"rel":38.79},{"pais":"Uruguay","anio":2021,"indicador":"Trabajo asalariado no registrado","M":8.39,"V":9.01,"abs":-0.62,"rel":-6.89},{"pais":"Uruguay","anio":2021,"indicador":"Cuentapropismo","M":21.71,"V":25.84,"abs":-4.13,"rel":-15.99},{"pais":"Uruguay","anio":2022,"indicador":"Actividad","M":54.58,"V":69.96,"abs":-15.39,"rel":-21.99},{"pais":"Uruguay","anio":2022,"indicador":"Empleo","M":49.67,"V":65.14,"abs":-15.46,"rel":-23.74},{"pais":"Uruguay","anio":2022,"indicador":"Desocupación","M":8.99,"V":6.89,"abs":2.09,"rel":30.33},{"pais":"Uruguay","anio":2022,"indicador":"Trabajo asalariado no registrado","M":8.47,"V":8.76,"abs":-0.28,"rel":-3.21},{"pais":"Uruguay","anio":2022,"indicador":"Cuentapropismo","M":21.74,"V":25.46,"abs":-3.73,"rel":-14.63},{"pais":"Uruguay","anio":2023,"indicador":"Actividad","M":55.42,"V":72.01,"abs":-16.59,"rel":-23.04},{"pais":"Uruguay","anio":2023,"indicador":"Empleo","M":50.2,"V":66.67,"abs":-16.46,"rel":-24.7},{"pais":"Uruguay","anio":2023,"indicador":"Desocupación","M":9.41,"V":7.42,"abs":1.99,"rel":26.8},{"pais":"Uruguay","anio":2023,"indicador":"Trabajo asalariado no registrado","M":9.04,"V":9.22,"abs":-0.18,"rel":-1.99},{"pais":"Uruguay","anio":2023,"indicador":"Cuentapropismo","M":21.93,"V":24.56,"abs":-2.63,"rel":-10.72},{"pais":"Uruguay","anio":2024,"indicador":"Actividad","M":56.2,"V":73.05,"abs":-16.85,"rel":-23.07},{"pais":"Uruguay","anio":2024,"indicador":"Empleo","M":50.93,"V":67.8,"abs":-16.87,"rel":-24.88},{"pais":"Uruguay","anio":2024,"indicador":"Desocupación","M":9.37,"V":7.19,"abs":2.19,"rel":30.42},{"pais":"Uruguay","anio":2024,"indicador":"Trabajo asalariado no registrado","M":9.24,"V":9.64,"abs":-0.41,"rel":-4.22},{"pais":"Uruguay","anio":2024,"indicador":"Cuentapropismo","M":22.35,"V":25.44,"abs":-3.09,"rel":-12.14},{"pais":"Uruguay","anio":2025,"indicador":"Actividad","M":57.12,"V":72.43,"abs":-15.31,"rel":-21.13},{"pais":"Uruguay","anio":2025,"indicador":"Empleo","M":52,"V":67.97,"abs":-15.97,"rel":-23.5},{"pais":"Uruguay","anio":2025,"indicador":"Desocupación","M":8.97,"V":6.15,"abs":2.82,"rel":45.75},{"pais":"Uruguay","anio":2025,"indicador":"Trabajo asalariado no registrado","M":9.14,"V":9.21,"abs":-0.08,"rel":-0.84},{"pais":"Uruguay","anio":2025,"indicador":"Cuentapropismo","M":23.85,"V":26,"abs":-2.16,"rel":-8.3}],"pbi":[{"pais":"Argentina","anio":2017,"v":2.8},{"pais":"Argentina","anio":2018,"v":-2.6},{"pais":"Argentina","anio":2019,"v":-2},{"pais":"Argentina","anio":2020,"v":-9.9},{"pais":"Argentina","anio":2021,"v":10.4},{"pais":"Argentina","anio":2022,"v":6},{"pais":"Argentina","anio":2023,"v":-1.9},{"pais":"Argentina","anio":2024,"v":-1.4},{"pais":"Argentina","anio":2025,"v":4.5},{"pais":"Uruguay","anio":2017,"v":1.7},{"pais":"Uruguay","anio":2018,"v":0.2},{"pais":"Uruguay","anio":2019,"v":0.9},{"pais":"Uruguay","anio":2020,"v":-7.4},{"pais":"Uruguay","anio":2021,"v":5.8},{"pais":"Uruguay","anio":2022,"v":4.6},{"pais":"Uruguay","anio":2023,"v":0.8},{"pais":"Uruguay","anio":2024,"v":3.3},{"pais":"Uruguay","anio":2025,"v":1.8}]};
+const COL = { Argentina: "#2a78d6", Uruguay: "#eb6834" };
+const PAISES = ["Argentina", "Uruguay"];
+const ANIOS = [2017,2018,2019,2020,2021,2022,2023,2024,2025];
+const IND = [
+  { k: "act", n: "Actividad", br: "Actividad" },
+  { k: "emp", n: "Empleo", br: "Empleo" },
+  { k: "des", n: "Desocupación", br: "Desocupación" },
+  { k: "nr",  n: "Trabajo asalariado no registrado", corto: "No registro", br: "Trabajo asalariado no registrado" },
+  { k: "cp",  n: "Cuentapropismo", br: "Cuentapropismo" }
+];
+const GOB = [
+  { pais: "Argentina", x: 2019.5, n: "Fernández" }, { pais: "Argentina", x: 2023.5, n: "Milei" },
+  { pais: "Uruguay",   x: 2019.5, n: "Lacalle Pou" }, { pais: "Uruguay", x: 2024.5, n: "Orsi" }
+];
+const fmt = (v, d = 1, signo = false) => (signo && v > 0 ? "+" : "") +
+  v.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const $ = s => document.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const a in attrs) e.setAttribute(a, attrs[a]);
+  if (parent) parent.appendChild(e); return e;
+}
+
+// ---------- pestañas
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === b.dataset.tab));
+  if (b.dataset.tab === "evol") drawEvol();
+  if (b.dataset.tab === "brecha") drawBrecha();
+});
+
+function seg(id, opts, sel, onChange) {
+  const box = $(id); box.innerHTML = "";
+  opts.forEach(o => {
+    const b = document.createElement("button");
+    b.textContent = o.n; b.dataset.k = o.k; if (o.k === sel) b.classList.add("on");
+    b.onclick = () => { if (b.disabled) return;
+      box.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); onChange(o.k); };
+    box.appendChild(b);
+  });
+}
+function legend(id, extra) {
+  $(id).innerHTML = PAISES.map(p => `<span><i style="background:${COL[p]}"></i>${p}</span>`).join("") + (extra || "");
+}
+
+// ---------- escalas y ejes comunes
+function niceTicks(min, max, n = 5) {
+  const span = max - min, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => span / s <= n) || 10 * mag;
+  const t = []; for (let v = Math.floor(min / step) * step; v <= max + 1e-9; v += step) t.push(+v.toFixed(6));
+  return t;
+}
+function frame(svg, yMin, yMax, opts = {}) {
+  const W = 1000, H = opts.H || 420, m = { l: 54, r: 20, t: opts.top ?? 30, b: 36 };
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = "";
+  const ticks = niceTicks(yMin, yMax); yMin = Math.min(yMin, ticks[0]); yMax = Math.max(yMax, ticks[ticks.length - 1]);
+  const x = a => m.l + (a - 2016.5) / 9 * (W - m.l - m.r);
+  const y = v => m.t + (yMax - v) / (yMax - yMin) * (H - m.t - m.b);
+  // pandemia
+  el("rect", { x: x(2019.5), y: m.t, width: x(2021.5) - x(2019.5), height: H - m.t - m.b, fill: "#ebebed" }, svg);
+  if (!opts.sinRotulo) el("text", { x: (x(2019.5) + x(2021.5)) / 2, y: H - m.b - 8, "text-anchor": "middle", "font-size": 12, fill: "#8a8a92" }, svg).textContent = "Pandemia";
+  const tk = opts.pocos ? ticks.filter(t => t % 10 === 0) : ticks;
+  tk.forEach(t => {
+    el("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: t === 0 ? "#8a8a92" : "#ececee", "stroke-width": t === 0 ? 1.2 : 1 }, svg);
+    el("text", { x: m.l - 8, y: y(t) + 4, "text-anchor": "end", "font-size": 13, fill: "#55555c" }, svg).textContent = fmt(t, Number.isInteger(t) ? 0 : 1);
+  });
+  ANIOS.forEach(a => el("text", { x: x(a), y: H - 12, "text-anchor": "middle", "font-size": 13, fill: "#55555c" }, svg).textContent = a);
+  if (opts.ylab) el("text", { x: m.l - 46, y: m.t - 12, "font-size": 12, fill: "#8a8a92" }, svg).textContent = opts.ylab;
+  return { x, y, W, H, m };
+}
+function hover(chartId, f, rowsFor) {
+  const svg = $(chartId + " svg"), tip = $(chartId + " .tip");
+  const guide = el("line", { y1: f.m.t, y2: f.H - f.m.b, stroke: "#1d1d1f", "stroke-width": 1, "stroke-dasharray": "3 3", opacity: 0 }, svg);
+  const hit = el("rect", { x: f.m.l, y: f.m.t, width: f.W - f.m.l - f.m.r, height: f.H - f.m.t - f.m.b, fill: "transparent" }, svg);
+  hit.addEventListener("mousemove", ev => {
+    const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) / r.width * f.W;
+    const a = ANIOS.reduce((b, c) => Math.abs(f.x(c) - sx) < Math.abs(f.x(b) - sx) ? c : b);
+    guide.setAttribute("x1", f.x(a)); guide.setAttribute("x2", f.x(a)); guide.setAttribute("opacity", .5);
+    tip.innerHTML = `<b>${a}</b><br>` + rowsFor(a); tip.style.display = "block";
+    const px = f.x(a) / f.W * r.width;
+    tip.style.left = (px > r.width * .65 ? px - tip.offsetWidth - 12 : px + 12) + "px"; tip.style.top = "36px";
+  });
+  hit.addEventListener("mouseleave", () => { tip.style.display = "none"; guide.setAttribute("opacity", 0); });
+}
+
+// ---------- EVOLUCIÓN
+let eInd = "act", eSexo = "Total";
+const E_OPTS = IND.map(i => ({ k: i.k, n: i.corto || i.n }));
+seg("#e-ind", E_OPTS, eInd, k => { eInd = k; drawEvol(); });
+seg("#e-sexo", [{ k: "Total", n: "Total" }, { k: "Mujeres", n: "Mujeres" }, { k: "Varones", n: "Varones" }], eSexo, k => { eSexo = k; drawEvol(); });
+$("#e-gob").onchange = drawEvol; $("#e-pbi").onchange = drawEvol;
+legend("#e-leg");
+
+function serieEvol(p) {
+  return ANIOS.map(a => D.ind.find(r => r.pais === p && r.anio === a && r.sexo === eSexo)[eInd]);
+}
+function gobiernos(svg, f, rotulos) {
+  GOB.forEach(g => {
+    const dx = g.pais === "Argentina" ? -3 : 3;
+    el("line", { x1: f.x(g.x) + dx, x2: f.x(g.x) + dx, y1: f.m.t, y2: f.H - f.m.b, stroke: COL[g.pais], "stroke-width": 1.5, "stroke-dasharray": "4 4" }, svg);
+  });
+  if (rotulos) [[2019.5, "Fernández (AR) · Lacalle Pou (UY)", "start", 5], [2023.5, "Milei (AR)", "end", -5], [2024.5, "Orsi (UY)", "start", 5]].forEach(([gx, t, anc, dx]) =>
+    el("text", { x: f.x(gx) + dx, y: f.m.t - 10, "font-size": 12, fill: "#55555c", "text-anchor": anc }, svg).textContent = t);
+}
+function drawEvol() {
+  const gob = $("#e-gob").checked, conPbi = $("#e-pbi").checked;
+  const S = {}; PAISES.forEach(p => S[p] = serieEvol(p));
+  const all = [].concat(...Object.values(S));
+  const lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo) * .12 || 1;
+  const svg = $("#e-svg"), f = frame(svg, lo - pad, hi + pad, { ylab: "%" });
+  if (gob) gobiernos(svg, f, true);
+  PAISES.forEach(p => {
+    el("polyline", { points: S[p].map((v, i) => f.x(ANIOS[i]) + "," + f.y(v)).join(" "), fill: "none", stroke: COL[p], "stroke-width": 2.6, "stroke-linejoin": "round" }, svg);
+    S[p].forEach((v, i) => el("circle", { cx: f.x(ANIOS[i]), cy: f.y(v), r: 4.2, fill: COL[p], stroke: "#fff", "stroke-width": 1.5 }, svg));
+    el("text", { x: f.x(2025) + 10, y: f.y(S[p][8]) + 4, "font-size": 13, "font-weight": 650, fill: COL[p] }, svg).textContent = fmt(S[p][8]);
+  });
+  const P = {}; PAISES.forEach(p => P[p] = ANIOS.map(a => D.pbi.find(r => r.pais === p && r.anio === a).v));
+  hover("#e-chart", f, a => PAISES.map(p => `<span class="sw" style="background:${COL[p]}"></span>${p}: <b>${fmt(S[p][ANIOS.indexOf(a)])} %</b>` +
+    (conPbi ? ` <span style="color:#8a8a92">(PBI ${fmt(P[p][ANIOS.indexOf(a)], 1, true)} %)</span>` : "")).join("<br>"));
+  // franja del PBI, alineada con el gráfico de arriba
+  $("#e-pbibox").style.display = conPbi ? "block" : "none";
+  if (conPbi) {
+    const pv = [].concat(...Object.values(P), 0);
+    const ps = $("#p-svg"), g = frame(ps, Math.min(...pv) - 1, Math.max(...pv) + 1, { H: 200, top: 12, sinRotulo: true, pocos: true });
+    if (gob) gobiernos(ps, g, false);
+    PAISES.forEach(p => {
+      const bw = 24, off = p === "Argentina" ? -bw / 2 - 1 : bw / 2 + 1;
+      P[p].forEach((v, i) => el("rect", { x: g.x(ANIOS[i]) + off - bw / 2, width: bw, y: Math.min(g.y(v), g.y(0)), height: Math.abs(g.y(v) - g.y(0)), fill: COL[p] }, ps));
+    });
+    hover("#p-chart", g, a => PAISES.map(p => `<span class="sw" style="background:${COL[p]}"></span>${p}: <b>${fmt(P[p][ANIOS.indexOf(a)], 1, true)} %</b>`).join("<br>"));
+  }
+  // lectura
+  const nom = IND.find(i => i.k === eInd).n;
+  $("#e-lect").innerHTML = PAISES.map(p => {
+    const a = S[p][0], b = S[p][8], acum = P[p].slice(1).reduce((x, gr) => x * (1 + gr / 100), 1);
+    return `<div><div class="k">${p} · ${nom} · ${eSexo}</div><div class="v" style="color:${COL[p]}">${fmt(b)} %</div>` +
+      `<div class="d">2025 · ${fmt(b - a, 1, true)} pp respecto de 2017 (${fmt(a)} %)` +
+      (conPbi ? `<br>PBI real 2025 vs. 2017: ${fmt((acum - 1) * 100, 1, true)} %` : "") + `</div></div>`;
+  }).join("");
+  $("#e-nota").textContent = "Argentina: 31 aglomerados urbanos (promedio de 4 trimestres). Uruguay: total país. Líneas punteadas: asunción de un nuevo gobierno (las de diciembre en Argentina se cuentan desde el año siguiente)." +
+    (conPbi ? " PBI: FMI, WEO octubre 2026." : "");
+}
+
+// ---------- BRECHAS
+let bInd = "Actividad", bMed = "rel";
+seg("#b-ind", IND.map(i => ({ k: i.br, n: i.corto || i.n })), bInd, k => { bInd = k; drawBrecha(); });
+seg("#b-med", [{ k: "rel", n: "Relativa (%)" }, { k: "abs", n: "Absoluta (pp)" }], bMed, k => { bMed = k; drawBrecha(); });
+legend("#b-leg", `<span style="color:#8a8a92">Puntos: valor anual · Línea: tendencia lineal</span>`);
+
+function ols(ys) {
+  const xs = ANIOS, n = xs.length, mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
+  let sxy = 0, sxx = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; });
+  const b = sxy / sxx, a = my - b * mx;
+  let sse = 0, sst = 0; xs.forEach((x, i) => { sse += (ys[i] - (a + b * x)) ** 2; sst += (ys[i] - my) ** 2; });
+  const se = Math.sqrt(sse / (n - 2) / sxx), t = b / se;
+  return { a, b, r2: 1 - sse / sst, t };
+}
+function drawBrecha() {
+  const S = {}, M = {};
+  PAISES.forEach(p => { S[p] = ANIOS.map(a => D.br.find(r => r.pais === p && r.anio === a && r.indicador === bInd)[bMed]); M[p] = ols(S[p]); });
+  const all = [].concat(...Object.values(S), 0);
+  const lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo) * .12 || 1;
+  const svg = $("#b-svg"), f = frame(svg, lo - pad, hi + pad, { ylab: bMed === "rel" ? "Brecha relativa (%)" : "Brecha (pp)" });
+  PAISES.forEach(p => {
+    const m = M[p];
+    el("line", { x1: f.x(2017), x2: f.x(2025), y1: f.y(m.a + m.b * 2017), y2: f.y(m.a + m.b * 2025), stroke: COL[p], "stroke-width": 2.6 }, svg);
+    S[p].forEach((v, i) => el("circle", { cx: f.x(ANIOS[i]), cy: f.y(v), r: 4.6, fill: COL[p], stroke: "#fff", "stroke-width": 1.5 }, svg));
+  });
+  const u = bMed === "rel" ? " %" : " pp";
+  hover("#b-chart", f, a => PAISES.map(p => {
+    const r = D.br.find(x => x.pais === p && x.anio === a && x.indicador === bInd);
+    return `<span class="sw" style="background:${COL[p]}"></span>${p}: <b>${fmt(r[bMed], 1, true)}${u}</b> <span style="color:#8a8a92">(M ${fmt(r.M)} · V ${fmt(r.V)})</span>`;
+  }).join("<br>"));
+  $("#b-tab").innerHTML = `<tr><th class="l">País</th><th>2017</th><th>2025</th><th>Pendiente por año</th><th>R²</th><th class="l">Tendencia</th></tr>` +
+    PAISES.map(p => { const m = M[p], clara = Math.abs(m.t) > 2.365;
+      const dir = !clara ? "No significativa" : ((m.b > 0) === (S[p][0] < 0) ? "Se achica la brecha" : "Se amplía la brecha");
+      return `<tr><td class="l"><span class="sw" style="background:${COL[p]}"></span>${p}</td><td>${fmt(S[p][0], 1, true)}${u}</td><td>${fmt(S[p][8], 1, true)}${u}</td>` +
+        `<td>${fmt(m.b, 2, true)}${u}</td><td>${fmt(m.r2, 2)}</td><td class="l" style="font-weight:${clara ? 650 : 400}">${dir}</td></tr>`; }).join("");
+  $("#b-nota").textContent = (bMed === "rel" ? "Brecha relativa = 100 × (mujeres − varones) / varones. " : "Brecha absoluta = mujeres − varones, en puntos porcentuales. ") +
+    "Negativa: las mujeres están por debajo de los varones. Tendencia clara: pendiente significativa al 5 % (9 años; descriptiva, sin error muestral)." +
+    (bMed === "rel" && (bInd === "Desocupación" || bInd === "Trabajo asalariado no registrado") ? " En tasas bajas la brecha relativa amplifica diferencias chicas: conviene mirar también la absoluta." : "");
+}
+
+// ---------- TABLA
+let tPais = "Argentina";
+seg("#t-pais", PAISES.map(p => ({ k: p, n: p })), tPais, k => { tPais = k; drawTabla(); });
+function drawTabla() {
+  let h = `<tr><th class="l">Indicador</th><th class="l"></th>${ANIOS.map(a => `<th>${a}</th>`).join("")}</tr>`;
+  IND.forEach(i => {
+    const R = ANIOS.map(a => D.br.find(r => r.pais === tPais && r.anio === a && r.indicador === i.br));
+    h += `<tr class="blk"><td class="l ind" rowspan="3">${i.n}</td><td class="l">Mujeres</td>${R.map(r => `<td>${fmt(r.M)}</td>`).join("")}</tr>`;
+    h += `<tr><td class="l">Varones</td>${R.map(r => `<td>${fmt(r.V)}</td>`).join("")}</tr>`;
+    h += `<tr class="br"><td class="l">Brecha (pp)</td>${R.map(r => `<td class="${r.abs > 0 ? "pos" : "neg"}">${fmt(r.abs, 1, true)}</td>`).join("")}</tr>`;
+  });
+  $("#t-tab").innerHTML = h;
+}
+
+drawEvol(); drawBrecha(); drawTabla();
+</script>
+</body>
+</html>
