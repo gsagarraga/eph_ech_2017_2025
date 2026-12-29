@@ -58,7 +58,34 @@
   .pos { color: #b0472a; } .neg { color: #2a5fa8; }
   .met h3 { font-size: 16px; margin: 22px 0 6px; } .met p, .met li { color: var(--ink2); max-width: 760px; }
   .met code { background: var(--soft); padding: 1px 4px; font-size: 13px; }
-  footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--ink3); }
+  .bar { position: sticky; top: 0; z-index: 5; background: #fff; display: flex; align-items: flex-end;
+    justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+  .bar nav { border-bottom: 0; margin-bottom: 0; }
+  .dl { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: #fff; text-decoration: none;
+    font-weight: 600; font-size: 14px; padding: 9px 14px; margin: 6px 0; }
+  .dl:hover { background: #000; } .dl svg { width: 15px; height: 15px; display: inline; }
+  .hz { display: grid; grid-template-columns: 56px minmax(0,1fr); gap: 4px 18px; padding: 18px 0;
+    border-top: 1px solid var(--line); }
+  .hz .n { font-size: 30px; font-weight: 700; color: var(--ink3); line-height: 1; padding-top: 2px; }
+  .hz h3 { font-size: 19px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .hz p { margin: 0 0 8px; color: var(--ink2); max-width: 780px; }
+  .hz .fig { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+  .hz .fig span { font-size: 13px; color: var(--ink3); } .hz .fig b { font-size: 20px; display: block; }
+  .ver { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink);
+    text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .concl { background: var(--soft); padding: 18px 20px; margin-top: 8px; }
+  .concl h3 { margin: 0 0 8px; font-size: 17px; } .concl p { margin: 0 0 10px; color: var(--ink2); max-width: 820px; }
+  .intro { color: var(--ink2); max-width: 820px; margin: 0 0 6px; }
+  .files { list-style: none; padding: 0; margin: 6px 0 0; max-width: 820px; }
+  .files li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .files li span { color: var(--ink2); font-size: 14px; } .files a { font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .big { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; border: 2px solid var(--ink); padding: 16px 18px; margin: 8px 0 4px; max-width: 820px; }
+  .big p { margin: 0; flex: 1 1 320px; }
+  footer { margin-top: 44px; padding: 22px 0 6px; border-top: 2px solid var(--ink); font-size: 13px; color: var(--ink2); }
+  footer .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px 28px; }
+  footer h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink3); }
+  footer p { margin: 0 0 4px; } footer a { color: var(--ink); }
+  footer .leg { margin-top: 18px; font-size: 12px; color: var(--ink3); }
 </style>
 </head>
 <body>
@@ -66,15 +93,31 @@
   <h1>Mercado laboral: Argentina y Uruguay, 2017-2025</h1>
   <p class="sub">Actividad, empleo, desocupación, trabajo asalariado no registrado y cuentapropismo, con PBI, cambios de gobierno y brechas de género. Población de 14 años o más.</p>
 
-  <nav>
-    <button data-tab="evol" class="on">Evolución</button>
-    <button data-tab="brecha">Brechas de género</button>
-    <button data-tab="tabla">Tabla por sexo</button>
-    <button data-tab="met">Metodología</button>
-  </nav>
+  <div class="bar">
+    <nav>
+      <button data-tab="hallazgos" class="on">Hallazgos</button>
+      <button data-tab="evol">Evolución</button>
+      <button data-tab="brecha">Brechas de género</button>
+      <button data-tab="tabla">Tabla por sexo</button>
+      <button data-tab="met">Metodología y descargas</button>
+    </nav>
+    <a class="dl" id="dl-top" href="https://drive.google.com/file/d/16_33IFcRdpWMYJmO4oGymo4wEddV9DMs/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>Reproducible (.zip)</a>
+  </div>
+
+  <!-- ===================== HALLAZGOS ===================== -->
+  <section id="hallazgos" class="on">
+    <p class="intro">Cinco hallazgos del análisis de la EPH y la ECH entre 2017 y 2025. Cada uno abre la vista del tablero que lo muestra.</p>
+    <div id="h-list"></div>
+    <div class="concl">
+      <h3>Conclusiones</h3>
+      <p><b>Diferencias.</b> Las dos diferencias más claras entre ambos mercados de trabajo son el registro laboral, cuya distancia persistió e incluso se amplió, y la estabilidad: el PBI argentino cayó en cinco de los nueve años y en 2020 su tasa de empleo bajó casi el doble que la uruguaya. En las recesiones moderadas (2018-2019 y 2024), Argentina parece ajustar más por la composición del empleo que por su cantidad: el empleo total se mueve poco y crece el cuentapropismo y, en 2018-2019, también el trabajo no registrado. La pandemia fue la excepción.</p>
+      <p><b>Semejanzas.</b> El shock de 2020 afectó a ambos países en la misma dirección; la desocupación (7,4 % y 7,5 %) y el cuentapropismo (24,1 % y 25,0 %) terminaron el período en niveles parecidos, y la brecha de género en el cuentapropismo se redujo en los dos países.</p>
+      <p style="font-size:13px;color:#8a8a92;margin:0">El diseño es descriptivo: los patrones son coherentes con las diferencias institucionales entre ambos países, pero no permiten atribuirles efectos.</p>
+    </div>
+  </section>
 
   <!-- ===================== EVOLUCIÓN ===================== -->
-  <section id="evol" class="on">
+  <section id="evol">
     <div class="ctrl">
       <div class="grp"><label class="t">Indicador</label><div class="seg" id="e-ind"></div></div>
       <div class="grp"><label class="t">Población</label><div class="seg" id="e-sexo"></div></div>
@@ -115,6 +158,36 @@
 
   <!-- ===================== METODOLOGÍA ===================== -->
   <section id="met" class="met">
+    <h3 style="margin-top:0">Reproducible completo</h3>
+    <div class="big">
+      <p>Proyecto de RStudio con el script, las bases reducidas de la EPH y la ECH, el PBI y un LEEME. Al correr el script se generan todas las figuras y tablas en la carpeta <code>salidas/</code>. Las bases de la ECH se comparten bajo los términos de uso del INE: uso académico, sin redistribución.</p>
+      <a class="dl" href="https://drive.google.com/file/d/16_33IFcRdpWMYJmO4oGymo4wEddV9DMs/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>Descargar reproducible (.zip)</a>
+    </div>
+
+    <h3>Código y resultados</h3>
+    <ul class="files">
+      <li><span>Script de análisis en R (lectura, armonización, indicadores, brechas, figuras y tablas)</span><a href="https://github.com/gsagarraga/eph_ech_2017_2025/raw/main/analisis_eph_ech_2017_2025.R">analisis_eph_ech_2017_2025.R</a></li>
+      <li><span>LEEME: contenido, cómo reproducir y notas metodológicas</span><a href="https://github.com/gsagarraga/eph_ech_2017_2025/raw/main/LEEME.txt">LEEME.txt</a></li>
+      <li><span>Crecimiento real del PBI (FMI, WEO octubre 2026), insumo del script</span><a href="https://github.com/gsagarraga/eph_ech_2017_2025/raw/main/datos/pbi_2017_2025.csv">pbi_2017_2025.csv</a></li>
+      <li><span>Indicadores anuales por país y sexo</span><a href="https://github.com/gsagarraga/eph_ech_2017_2025/raw/main/salidas/indicadores_anuales.csv">indicadores_anuales.csv</a></li>
+      <li><span>Indicadores por trimestre (EPH) y mes (ECH)</span><a href="https://github.com/gsagarraga/eph_ech_2017_2025/raw/main/salidas/indicadores_por_periodo.csv">indicadores_por_periodo.csv</a></li>
+      <li><span>Brechas de género (absolutas y relativas)</span><a href="https://github.com/gsagarraga/eph_ech_2017_2025/raw/main/salidas/brechas_genero.csv">brechas_genero.csv</a></li>
+      <li><span>Tabla por sexo (Tablas 1 y 2)</span><a href="https://github.com/gsagarraga/eph_ech_2017_2025/raw/main/salidas/tabla_por_sexo.csv">tabla_por_sexo.csv</a></li>
+      <li><span>Pendientes de las brechas relativas</span><a href="https://github.com/gsagarraga/eph_ech_2017_2025/raw/main/salidas/tendencias_brecha_relativa.csv">tendencias_brecha_relativa.csv</a></li>
+      <li><span>Figuras 1 a 3 y Tablas 1 y 2 (PNG)</span><a href="https://github.com/gsagarraga/eph_ech_2017_2025/tree/main/salidas">Ver carpeta</a></li>
+      <li><span>Todo el código y los resultados en GitHub</span><a href="https://github.com/gsagarraga/eph_ech_2017_2025">Repositorio</a></li>
+    </ul>
+    <p class="nota">Los CSV usan punto y coma y coma decimal: se abren directamente en Excel en español.</p>
+
+    <h3>Bases originales</h3>
+    <p>Para reconstruir el análisis desde cero, las bases se descargan de las fuentes oficiales:</p>
+    <ul>
+      <li><b>EPH (Argentina):</b> bases individuales trimestrales, 1.er trimestre de 2017 a 4.º trimestre de 2025, en <a href="https://www.indec.gob.ar/indec/web/Institucional-Indec-BasesDeDatos">INDEC, Bases de datos de la EPH</a>. En R también se pueden bajar con el paquete <code>eph</code>.</li>
+      <li><b>ECH (Uruguay):</b> catálogo ANDA del INE, que pide aceptar los términos de uso antes de descargar. 2017-2020: base anual de personas; 2021: base del primer semestre y bases mensuales de seguimiento del segundo; 2022-2025: bases mensuales de seguimiento.
+        <br>Catálogo por año: <span id="anda"></span></li>
+      <li><b>PBI:</b> <a href="https://data.imf.org/Datasets/WEO">FMI, World Economic Outlook (octubre 2026)</a>.</li>
+    </ul>
+
     <h3>Fuentes</h3>
     <p>Argentina: Encuesta Permanente de Hogares (EPH-INDEC), 31 aglomerados urbanos, bases individuales trimestrales. Uruguay: Encuesta Continua de Hogares (ECH-INE), total país. PBI: FMI, World Economic Outlook (octubre 2026).</p>
     <h3>Anualización</h3>
@@ -142,7 +215,24 @@
     </ul>
   </section>
 
-  <footer>Fuente: EPH-INDEC y ECH-INE (microdatos), FMI (PBI). Elaboración propia. Trabajo grupal, CEIA-FLACSO 2026. El código de cálculo está en analisis_eph_ech_2017_2025.R.</footer>
+  <footer>
+    <div class="cols">
+      <div><h4>Trabajo</h4>
+        <p><b>Estudio comparativo de la evolución del mercado laboral de Argentina y Uruguay según EPH y ECH, 2017-2025</b></p>
+        <p>Trabajo grupal · Diciembre de 2026</p></div>
+      <div><h4>Institución</h4>
+        <p>Diploma Superior en Metodología y Técnicas de Investigación Aplicadas en Ciencias Sociales</p>
+        <p>CEIA · FLACSO Argentina · Cohorte 2026</p>
+        <p>Profesor: Felipe Ruiz Bruzzone</p></div>
+      <div><h4>Autoría</h4>
+        <p>Pilar Alí Brouchoud</p><p>Tomás Canevari</p><p>Camila Correa</p><p>Gonzalo Sagarraga</p></div>
+      <div><h4>Datos y código</h4>
+        <p>Fuentes: EPH (INDEC), ECH (INE Uruguay), FMI (WEO). Elaboración propia.</p>
+        <p><a href="https://github.com/gsagarraga/eph_ech_2017_2025">Repositorio en GitHub</a></p>
+        <p><a href="https://drive.google.com/file/d/16_33IFcRdpWMYJmO4oGymo4wEddV9DMs/view?usp=sharing" target="_blank" rel="noopener">Reproducible (.zip)</a></p></div>
+    </div>
+    <p class="leg">Las cifras son estimaciones a partir de encuestas por muestreo y no incorporan el error muestral. Argentina: 31 aglomerados urbanos; Uruguay: total país. Población de 14 años o más.</p>
+  </footer>
 </div>
 
 <script>
@@ -172,12 +262,18 @@ function el(tag, attrs, parent) {
 }
 
 // ---------- pestañas
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
-  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === b.dataset.tab));
-  if (b.dataset.tab === "evol") drawEvol();
-  if (b.dataset.tab === "brecha") drawBrecha();
-});
+const TABS = ["hallazgos", "evol", "brecha", "tabla", "met"];
+function irA(tab, scroll = true) {
+  if (!TABS.includes(tab)) tab = "hallazgos";
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x.dataset.tab === tab));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === tab));
+  if (tab === "evol") drawEvol();
+  if (tab === "brecha") drawBrecha();
+  if (location.hash.slice(1) !== tab) history.replaceState(null, "", "#" + tab);
+  if (scroll) window.scrollTo({ top: 0 });
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => irA(b.dataset.tab));
+function marcar(id, k) { document.querySelectorAll(id + " button").forEach(b => b.classList.toggle("on", b.dataset.k === k)); }
 
 function seg(id, opts, sel, onChange) {
   const box = $(id); box.innerHTML = "";
@@ -345,7 +441,49 @@ function drawTabla() {
   $("#t-tab").innerHTML = h;
 }
 
+// ---------- hallazgos
+const HZ = [
+  { t: "El shock de 2020 golpeó más fuerte en Argentina, pero su empleo se recuperó antes",
+    p: "La tasa de empleo cayó 4,7 puntos en Argentina y 2,4 en Uruguay, con un derrumbe del PBI de 9,9 % y 7,4 %. En Argentina buena parte de la pérdida fue salida de la fuerza de trabajo: la actividad bajó 4,2 puntos, contra 1,7. En 2021 el empleo argentino ya superaba su nivel de 2019; Uruguay lo logró recién en 2022.",
+    f: [["Empleo 2019 → 2020, Argentina", "53,4 → 48,7 %"], ["Empleo 2019 → 2020, Uruguay", "56,7 → 54,3 %"]],
+    v: () => verEvol("emp", "Total", true) },
+  { t: "El trabajo asalariado no registrado es la diferencia más persistente",
+    p: "En Argentina se mantuvo alto y terminó por encima del inicio; en Uruguay es mucho más bajo y bajó en 2020. Esa caída uruguaya mezcla un efecto real (se perdió más empleo no registrado que registrado) con el cambio a la encuesta telefónica y el rediseño de la ECH.",
+    f: [["Argentina 2017 → 2025", "33,9 → 36,7 %"], ["Uruguay 2017 → 2025", "11,7 → 9,2 %"]],
+    v: () => verEvol("nr", "Total", false) },
+  { t: "En Argentina, el PBI y el empleo no siempre se movieron juntos",
+    p: "El PBI argentino cayó en cinco de los nueve años; el uruguayo, en uno. En 2023 el empleo subió 1,2 puntos con el PBI en baja, y en 2025 el PBI creció 4,5 % mientras el empleo siguió cayendo. Una explicación posible, que excede este trabajo, es la composición sectorial del crecimiento.",
+    f: [["Años con caída del PBI, Argentina", "5 de 9"], ["Años con caída del PBI, Uruguay", "1 de 9"]],
+    v: () => verEvol("emp", "Total", true) },
+  { t: "El cuentapropismo creció en ambos países",
+    p: "En Argentina subió entre 2017 y 2019, en la pandemia y otra vez desde 2024, con el empleo estancado. En Uruguay se mantuvo estable hasta 2023 y luego subió 1,6 puntos, en un contexto de empleo en alza.",
+    f: [["Argentina 2017 → 2025", "20,9 → 24,1 %"], ["Uruguay 2017 → 2025", "23,2 → 25,0 %"]],
+    v: () => verEvol("cp", "Total", true) },
+  { t: "La brecha de género en el empleo se achica en Argentina, no en Uruguay",
+    p: "La brecha relativa argentina se redujo a razón de 0,9 puntos por año, con una tendencia estadísticamente clara; la uruguaya no muestra tendencia. Hasta 2023 la mejora argentina se debió a que las mujeres ganaron empleo; en 2024, a que los varones lo perdieron más. En el resto de las brechas solo se reduce de forma sostenida la del cuentapropismo, en los dos países.",
+    f: [["Brecha relativa, Argentina 2017 → 2025", "−33,8 → −26,7 %"], ["Brecha relativa, Uruguay 2017 → 2025", "−25,5 → −23,5 %"]],
+    v: () => verBrecha("Empleo", "rel") }
+];
+function verEvol(ind, sexo, pbi) {
+  eInd = ind; eSexo = sexo; marcar("#e-ind", ind); marcar("#e-sexo", sexo);
+  $("#e-gob").checked = true; $("#e-pbi").checked = pbi; irA("evol");
+}
+function verBrecha(ind, med) { bInd = ind; bMed = med; marcar("#b-ind", ind); marcar("#b-med", med); irA("brecha"); }
+$("#h-list").innerHTML = HZ.map((h, i) => `<div class="hz"><div class="n">${i + 1}</div><div>
+  <h3>${h.t}</h3><p>${h.p}</p>
+  <div class="fig">${h.f.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>
+  <button class="ver" data-i="${i}">Ver en el tablero →</button></div></div>`).join("");
+document.querySelectorAll(".ver").forEach(b => b.onclick = () => HZ[+b.dataset.i].v());
+
+// ---------- catálogo ANDA por año
+const ANDA = { 2017: 720, 2018: 719, 2019: 715, 2020: 714, 2021: 716, 2022: 730, 2023: 735, 2024: 767, 2025: 779 };
+$("#anda").innerHTML = Object.entries(ANDA).map(([a, id]) => `<a href="https://www4.ine.gub.uy/anda/index.php/catalog/${id}">${a}</a>`).join(" · ");
+
 drawEvol(); drawBrecha(); drawTabla();
+irA(location.hash.slice(1), false);
+// el navegador salta al ancla de la sección (#hallazgos, #met…): volver arriba
+addEventListener("load", () => setTimeout(() => window.scrollTo(0, 0), 0));
+addEventListener("hashchange", () => irA(location.hash.slice(1)));
 </script>
 </body>
 </html>
