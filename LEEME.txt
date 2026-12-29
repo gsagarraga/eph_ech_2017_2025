@@ -1,0 +1,65 @@
+MERCADO LABORAL ARGENTINA (EPH) VS. URUGUAY (ECH), 2017-2025
+Trabajo grupal - CEIA | FLACSO 2026
+
+TABLERO INTERACTIVO: https://gsagarraga.github.io/eph_ech_2017_2025/
+CÓDIGO Y RESULTADOS: https://github.com/gsagarraga/eph_ech_2017_2025
+
+CONTENIDO
+- eph_ech_2017_2025.Rproj         Proyecto de RStudio (abrir este archivo primero)
+- analisis_eph_ech_2017_2025.R    Script de análisis completo
+- datos/EPH/                      36 bases trimestrales de la EPH (2017 T1 a 2025 T4)
+- datos/ECH/                      Bases de la ECH: anuales 2017-2020, mensuales 2021-2025
+- datos/pbi_2017_2025.csv         Crecimiento real del PBI (FMI, WEO octubre 2026)
+
+SOBRE LAS BASES DE DATOS (VERSIONES REDUCIDAS)
+Por razones de tamaño, la carpeta datos/ incluye versiones reducidas de los
+microdatos originales: las bases completas superan los 150 MB, las reducidas
+pesan menos de 10 MB.
+
+- Qué se hizo: de cada base original se conservaron solo las variables que usa
+  el análisis. No se eliminó ningún caso (fila) ni se modificó ningún valor ni
+  ponderador. Las variables con etiquetas de SPSS se guardaron como números,
+  con los mismos códigos.
+- Variables conservadas:
+    EPH: ANO4, TRIMESTRE, CH04 (sexo), CH06 (edad), ESTADO (condición de
+         actividad), CAT_OCUP (categoría ocupacional), PP07H (aporte
+         jubilatorio), PONDERA (ponderador).
+    ECH: anio, mes, e26 (sexo), e27 (edad), pobpcoac (condición de actividad),
+         f73 (categoría de la ocupación), f82 (aporte a caja de jubilaciones) y
+         el ponderador de cada base (pesoano, pesomen o w).
+- Verificación: el análisis se corrió con las bases completas y con las
+  reducidas, y los resultados son idénticos.
+- Bases originales:
+    EPH: INDEC, microdatos de la Encuesta Permanente de Hogares, bases
+         individuales trimestrales 2017-2025 (www.indec.gob.ar).
+    ECH: INE Uruguay, microdatos de la Encuesta Continua de Hogares, catálogo
+         ANDA (www4.ine.gub.uy/anda): bases anuales 2017-2020, base del primer
+         semestre de 2021 y bases mensuales de seguimiento 2021-2025.
+- Las bases de la ECH se distribuyen bajo los términos de uso del INE:
+  uso exclusivo para este trabajo académico, sin redistribución.
+
+CÓMO REPRODUCIR LOS RESULTADOS
+1. Descomprimir la carpeta.
+2. Abrir eph_ech_2017_2025.Rproj con RStudio.
+3. Instalar los paquetes (una sola vez), en la consola:
+   install.packages(c("tidyverse", "haven", "ragg"))
+4. Abrir analisis_eph_ech_2017_2025.R y correrlo completo
+   (Ctrl + Shift + Enter, o el botón Source). Tarda un par de minutos.
+
+SALIDAS (se crean en la carpeta salidas/)
+- figura_1_indicadores.png                 Indicadores del mercado laboral, Argentina y Uruguay
+- figura_2_pbi_mercado_gobiernos.png       PBI, mercado laboral y cambios de gobierno
+- tabla_1_sexo_argentina.png               Argentina: indicadores por sexo y brecha de género
+- tabla_2_sexo_uruguay.png                 Uruguay: indicadores por sexo y brecha de género
+- figura_3_tendencia_brecha_relativa.png   Tendencia de la brecha de género relativa
+- Tablas en CSV (se abren con Excel): indicadores anuales y por período,
+  brechas, tabla por sexo y tendencias.
+
+NOTAS METODOLÓGICAS
+- Población de 14 años o más.
+- Argentina: 31 aglomerados urbanos; promedio anual de los 4 trimestres.
+- Uruguay: total país; 2017-2019 base anual (pesoano), 2020 base anual (pesomen/12),
+  2021-2025 promedio de los 12 meses (bases mensuales).
+- Trabajo asalariado no registrado: asalariados sin aporte jubilatorio
+  (PP07H en la EPH; f82 en la ECH).
+- 2020-2021: pandemia y encuestas telefónicas; comparar con cautela.
